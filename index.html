@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bad Influence Hobby</title>
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#272725">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -37,6 +37,9 @@ window.BIH_LANGS.de = {
     'Shades, highlights & harmonies': 'Schatten, Highlights & Harmonien',
     "Pick a paint. I'll look through all your paints for the best recess shade, edge highlight and glaze, plus colours that go with it.":
       'Wähle eine Farbe. Ich suche unter all deinen Farben den besten Schatten für Vertiefungen, das beste Kanten-Highlight und die beste Lasur, dazu passende Farben.',
+    'Search any paint': 'Beliebige Farbe suchen', 'Base paint': 'Grundfarbe', 'Filter by brand': 'Nach Marke filtern',
+    'Filter by type': 'Nach Art filtern', 'Sort your paints': 'Deine Farben sortieren',
+    'You own this': 'Hast du', 'Need this': 'Fehlt dir', 'Find a match': 'Ähnliche Farbe finden', 'Add to shopping list': 'Auf die Einkaufsliste',
     'My paints': 'Meine Farben',
     '🛒 Shopping list': '🛒 Einkaufsliste',
     'All brands': 'Alle Marken', 'All types': 'Alle Arten',
@@ -274,7 +277,7 @@ window.BIH_LANGS.de = {
     '＋ New recipe': '＋ Neues Rezept', '📋 Paste a guide': '📋 Anleitung einfügen', 'parts ·': 'Teile ·', 'steps ·': 'Schritte ·',
     'No recipes yet. Tap “＋ New recipe”, or paste a guide from your notebook, a video or a website.':
       'Noch keine Rezepte. Tippe auf „＋ Neues Rezept“ oder füge eine Anleitung aus deinem Notizbuch, einem Video oder von einer Website ein.',
-    '← All recipes': '← Alle Rezepte', '✏️ Edit': '✏️ Bearbeiten', 'Steps': 'Schritte', '＋ Add a step to': '＋ Schritt hinzufügen zu',
+    '← All recipes': '← Alle Rezepte', 'Edit': 'Bearbeiten', 'Steps': 'Schritte', '＋ Add a step to': '＋ Schritt hinzufügen zu',
     'this part': 'diesem Teil', 'No steps yet. Add a part below.': 'Noch keine Schritte. Füge unten einen Teil hinzu.',
     '＋ Add a new part': '＋ Neuen Teil hinzufügen', 'Part name, e.g. Cape, Gun, Base': 'Name des Teils, z. B. Umhang, Waffe, Base',
     'Brand (MH, GW, V…)': 'Marke (MH, GW, V…)', 'Paint, e.g. Camo Green': 'Farbe, z. B. Camo Green',
@@ -426,7 +429,7 @@ window.BIH_LANGS.de = {
   },
   quotes: true,
   // Short, general phrases: only translated when they are the whole bit of text, never inside longer text (your notes).
-  whole: ['This is a', 'This is', 'Looks like a', 'You own', 'you own', 'Here are the', 'Here’s the', 'Show', 'to buy', 'have it',
+  whole: ['You own this', 'Need this', 'Find a match', 'Add to shopping list', 'Search any paint', 'Base paint', 'Filter by brand', 'Filter by type', 'Sort your paints', 'This is a', 'This is', 'Looks like a', 'You own', 'you own', 'Here are the', 'Here’s the', 'Show', 'to buy', 'have it',
     'None of your', 'You have', '✅ You have', '✅ You own', 'Found', 'Adding', 'Copying', 'Renews', 'Renews on', 'Downloading the', 'paints and',
     'this part', 'Want', 'With', 'running low', 'Running low', 'same colour', 'Same colour', 'Very close', 'Closest you have', 'Equal parts',
     'Great match', 'adds colour', 'Other colours', 'New part', 'New recipe', 'Edit recipe', 'Base coat', 'Free trial until', 'Label says',
@@ -445,6 +448,7 @@ window.BIH_LANGS.de = {
   },
   // Text whose word order changes in German.
   patterns: [
+    [/^Mix paint ([0-9]+)$/, 'Farbe $1 zum Mischen'],
     [/^(.+) \((\d+) paints?\)$/, '$1 ($2 Farben)'],
     [/^Paint (\d+): e\.g\. (.*)$/, 'Farbe $1: z. B. $2'],
     [/^Found (\d+) steps?\. /, 'Gefunden: $1 Schritte. '],
@@ -508,7 +512,7 @@ window.BIH_LANGS.de = {
     // A small language menu, for the sign-in screen and the account area.
     picker: function (style) {
       return '<label data-no-i18n style="display:inline-flex;align-items:center;gap:6px;' + (style || '') + '">🌐 <select onchange="bihLang.set(this.value)" ' +
-        'style="background:transparent;color:inherit;border:1px solid #2b3039;border-radius:8px;padding:3px 6px;font:inherit">' +
+        'style="background:transparent;color:inherit;border:1px solid #8a8981;border-radius:8px;padding:3px 6px;font:inherit">' +
         Object.keys(NAMES).map(function (k) { return '<option value="' + k + '"' + (k === lang ? ' selected' : '') + '>' + NAMES[k] + '</option>'; }).join('') +
         '</select></label>';
     },
@@ -633,7 +637,7 @@ window.BIH_LANGS.de = {
 // the signed-in person's rows in the Supabase database instead of a Google Sheet.
 // The database's own rules (Row Level Security) are what keep each person's data private; this file only asks.
 (function () {
-  var SB_URL = 'https://ewgbdtkeaoguwayymtay.supabase.co', SB_KEY = 'sb_publishable_md1uOYqL25oZVSb-AknbOg_gfpV7TMH', VERSION = '4f4defdb96';
+  var SB_URL = 'https://ewgbdtkeaoguwayymtay.supabase.co', SB_KEY = 'sb_publishable_md1uOYqL25oZVSb-AknbOg_gfpV7TMH', VERSION = '209d20331b';
   var sb = window.supabase.createClient(SB_URL, SB_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'pc-auth' }
   });
@@ -642,26 +646,26 @@ window.BIH_LANGS.de = {
   var ACCOUNT_EXTRAS = true;
 
   // ---------- Sign in: your email, then the code we email you ----------
-  var field = 'width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2b3039;background:#1a1d23;color:#e9ebef;font-size:17px;margin-top:6px';
-  var mainBtn = 'width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#4f8cff;color:#fff;font-size:17px;font-weight:700';
-  var linkBtn = 'margin-top:14px;padding:6px 0;border:0;background:none;color:#8e95a2;font-size:14px;text-decoration:underline';
+  var field = 'width:100%;box-sizing:border-box;padding:14px;border-radius:4px;border:1px solid #8a8981;background:#31312f;color:#f2efe6;font-size:17px;margin-top:6px';
+  var mainBtn = 'width:100%;margin-top:14px;padding:14px;border:0;border-radius:4px;background:#efe6cf;color:#1c1b18;font-size:17px;font-weight:700';
+  var linkBtn = 'margin-top:14px;padding:6px 0;border:0;background:none;color:#c1beb4;font-size:14px;text-decoration:underline';
 
   function signInBox() {
     var box = document.getElementById('signin');
     if (!box) {
       box = document.createElement('div');
       box.id = 'signin';
-      box.style.cssText = 'position:fixed;inset:0;z-index:100;background:#111317;display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto';
+      box.style.cssText = 'position:fixed;inset:0;z-index:100;background:#272725;display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto';
       document.body.appendChild(box);
     }
     return box;
   }
   function frame(inner) {
-    return '<div style="max-width:420px;width:100%;font-family:system-ui,sans-serif;color:#e9ebef">' +
-      '<div style="font-size:24px;font-weight:800">🎨 Bad Influence Hobby</div>' + inner +
+    return '<div style="max-width:420px;width:100%;font-family:system-ui,sans-serif;color:#f2efe6">' +
+      '<div style="font-size:24px;font-weight:800">Bad Influence Hobby</div>' + inner +
       '<div id="sierr" style="color:#ff8a8a;margin-top:12px;min-height:20px"></div>' +
-      (ACCOUNT_EXTRAS ? '<div style="margin-top:18px;font-size:13px"><a href="privacy.html" style="color:#8e95a2">What we keep and how to delete it</a> · <a href="terms.html" style="color:#8e95a2">Terms</a></div>' : '') +
-      (window.bihLang ? '<div style="margin-top:12px;font-size:13px;color:#8e95a2">' + window.bihLang.picker() + '</div>' : '') + '</div>';
+      (ACCOUNT_EXTRAS ? '<div style="margin-top:18px;font-size:13px"><a href="privacy.html" style="color:#c1beb4">What we keep and how to delete it</a> · <a href="terms.html" style="color:#c1beb4">Terms</a></div>' : '') +
+      (window.bihLang ? '<div style="margin-top:12px;font-size:13px;color:#c1beb4">' + window.bihLang.picker() + '</div>' : '') + '</div>';
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -683,7 +687,7 @@ window.BIH_LANGS.de = {
         '<button id="sigoogle" style="' + mainBtn + ';background:#fff;color:#1f1f1f;display:flex;align-items:center;justify-content:center;gap:10px">' +
         '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.100 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.400c-.5 2.900-2.200 5.300-4.600 7l7.100 5.500c4.200-3.900 7.200-9.600 7.200-17z"/><path fill="#FBBC05" d="M10.500 28.700c-.5-1.500-.8-3-.8-4.700s.3-3.200.8-4.700l-7.900-6.100C.900 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.100-5.500c-2.100 1.400-4.900 2.300-8.800 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>' +
         'Continue with Google</button>' +
-        '<div style="text-align:center;color:#8e95a2;margin-top:14px;font-size:13px">or use an email code</div>');
+        '<div style="text-align:center;color:#c1beb4;margin-top:14px;font-size:13px">or use an email code</div>');
       document.getElementById('sigoogle').onclick = function () {
         sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }).then(function (r) {
           if (r.error) document.getElementById('sierr').textContent = friendly(r.error);
@@ -694,7 +698,7 @@ window.BIH_LANGS.de = {
 
   function askEmail(msg) {
     signInBox().innerHTML = frame(
-      '<div style="color:#8e95a2;margin:8px 0 4px">' + (msg || 'Sign in to see your paints on any phone or computer. No password: we email you a sign-in code.') + '</div>' +
+      '<div style="color:#c1beb4;margin:8px 0 4px">' + (msg || 'Sign in to see your paints on any phone or computer. No password: we email you a sign-in code.') + '</div>' +
       '<label style="display:block;margin-top:14px;font-weight:700">Email<input id="siemail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" style="' + field + '"></label>' +
       '<button id="sigo" style="' + mainBtn + '">Email me a sign-in code</button>' +
       (window.pcStoreApp ? '<button id="sipwlink" style="' + linkBtn + '">Have a password? Sign in with it</button>' : ''));
@@ -720,7 +724,7 @@ window.BIH_LANGS.de = {
 
   function askCode(email) {
     signInBox().innerHTML = frame(
-      '<div style="color:#8e95a2;margin:8px 0 4px">We sent an email to <b style="color:#e9ebef">' + esc(email) + '</b>. ' +
+      '<div style="color:#c1beb4;margin:8px 0 4px">We sent an email to <b style="color:#f2efe6">' + esc(email) + '</b>. ' +
       'Type the code from it here. If it isn\'t there in a minute, check your spam folder.</div>' +
       '<label style="display:block;margin-top:14px;font-weight:700">Sign-in code<input id="sicode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" style="' + field + ';letter-spacing:4px"></label>' +
       '<button id="sigo" style="' + mainBtn + '">Sign in</button>' +
@@ -828,7 +832,7 @@ window.BIH_LANGS.de = {
       el.innerHTML = 'Signed in as ' + esc(session.user.email || '') + ' · <a href="#" id="signout" style="color:inherit">Sign out</a>' +
         (ACCOUNT_EXTRAS ? '<div style="margin-top:6px"><a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a> · <a href="credits.html" style="color:inherit">Credits</a> · <a href="#" id="delacct" style="color:inherit">Delete my account</a></div>' +
           (window.bihLang ? '<div style="margin-top:8px">' + window.bihLang.picker() + '</div>' : '') +
-          (window.pcStoreApp ? '' : '<div style="margin-top:10px"><a href="test.html" style="display:inline-block;padding:5px 12px;border:1px solid #2b3039;border-radius:999px;color:inherit;text-decoration:none;font-size:13px">📱 Test the Android app</a></div>') : '');
+          (window.pcStoreApp ? '' : '<div style="margin-top:10px"><a href="test.html" style="display:inline-block;padding:5px 12px;border:1px solid #8a8981;border-radius:999px;color:inherit;text-decoration:none;font-size:13px">📱 Test the Android app</a></div>') : '');
       if (ACCOUNT_EXTRAS) document.getElementById('delacct').onclick = function (e) { e.preventDefault(); deleteAccount(); };
       document.getElementById('signout').onclick = function (e) {
         e.preventDefault();
@@ -851,7 +855,7 @@ window.BIH_LANGS.de = {
     var box = signInBox();
     box.innerHTML = frame(
       '<div style="font-size:18px;font-weight:800;margin-top:14px">Delete my account</div>' +
-      '<div style="color:#8e95a2;margin:8px 0 4px">This removes your account <b style="color:#e9ebef">' + esc(session.user.email || '') + '</b> and everything in it: your paints, recipes and shopping list, on every device. It can\'t be undone.</div>' +
+      '<div style="color:#c1beb4;margin:8px 0 4px">This removes your account <b style="color:#f2efe6">' + esc(session.user.email || '') + '</b> and everything in it: your paints, recipes and shopping list, on every device. It can\'t be undone.</div>' +
       '<label style="display:block;margin-top:14px;font-weight:700">Type DELETE to confirm<input id="delword" type="text" autocomplete="off" autocapitalize="characters" style="' + field + '"></label>' +
       '<button id="delgo" style="' + mainBtn + ';background:#b3261e">Delete my account for good</button>' +
       '<button id="delno" style="' + linkBtn + '">Keep my account</button>');
@@ -1303,7 +1307,7 @@ window.BIH_LANGS.de = {
     var old = document.getElementById('pctoast');
     if (old) old.remove(); // one at a time
     var d = document.createElement('div');
-    d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:92px;margin:0 auto;width:fit-content;max-width:520px;z-index:150;box-sizing:border-box;text-align:center;padding:10px 16px;border-radius:16px;background:#1f2937;color:#e9ebef;font:13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)';
+    d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:92px;margin:0 auto;width:fit-content;max-width:520px;z-index:150;box-sizing:border-box;text-align:center;padding:10px 16px;border-radius:16px;background:#3b3b38;color:#f2efe6;font:13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)';
     d.id = 'pctoast';
     d.textContent = text;
     document.body.appendChild(d);
@@ -1587,14 +1591,14 @@ window.BIH_LANGS.de = {
     // Short by default (the typing box stays the main thing on the page); the details open on request.
     type.insertAdjacentHTML('afterend', '<div class="card" id="upsell" style="margin:14px 0;text-align:left">' +
       '<div style="font-weight:800">⚡ Add paints in seconds</div>' +
-      '<div class="muted" style="margin:2px 0 6px;font-size:14px">With <b style="color:#e9ebef">All brands</b>: scan barcodes, snap a whole shelf, and every brand fills itself in.</div>' +
+      '<div class="muted" style="margin:2px 0 6px;font-size:14px">With <b style="color:#f2efe6">All brands</b>: scan barcodes, snap a whole shelf, and every brand fills itself in.</div>' +
       '<details style="margin:4px 0 8px"><summary class="muted" style="cursor:pointer;font-size:14px">How it saves you time</summary>' +
         '<div style="margin:8px 0 4px;font-size:14px">📷 <b>Scan a barcode</b> <span class="badge b-ok" style="font-size:11px;padding:2px 8px">Beta</span><br><span class="muted">Point your phone at a bottle in the shop and see in a second whether you already own it. No more buying doubles.</span></div>' +
         '<div style="margin:8px 0 4px;font-size:14px">📸 <b>Snap your paint rack</b><br><span class="muted">Photograph your bottles and the app reads the labels, adding a whole shelf at once instead of one by one.</span></div>' +
         '<div style="margin:8px 0 4px;font-size:14px">✍️ <b>Every brand fills itself in</b><br><span class="muted">Type “70.950” or “Mephiston” and the brand, range, name and type are done, with the paint\'s real colour for shade, highlight and colour-harmony suggestions. Without it, you type those in yourself (The Army Painter fills in free).</span></div>' +
       '</details>' +
       '<button type="button" id="upsellall">' + (SHOP.subRow ? '🔓 See All brands plans' : '🔓 Try All brands free for 7 days') + '</button>' +
-      '<div class="muted" style="margin-top:6px;font-size:13px">From $1.67 a month. Only need one brand? <a href="#" id="upsellone" style="color:#93c5fd">Unlock one for 99¢</a></div></div>');
+      '<div class="muted" style="margin-top:6px;font-size:13px">From $1.67 a month. Only need one brand? <a href="#" id="upsellone" style="color:#efe6cf">Unlock one for 99¢</a></div></div>');
     document.getElementById('upsellall').onclick = showPlans;
     document.getElementById('upsellone').onclick = function (e) {
       e.preventDefault();
@@ -1604,8 +1608,8 @@ window.BIH_LANGS.de = {
   }
 
   function planRow(value, name, price, note, on) {
-    return '<label style="display:flex;align-items:center;gap:10px;margin-top:6px;padding:10px 12px;border-radius:12px;cursor:pointer;border:' +
-      (on ? '2px solid #4f8cff' : '1px solid #2b3039') + '" data-plan="' + value + '"><input type="radio" name="plan" value="' + value + '"' + (on ? ' checked' : '') + ' style="margin:0">' +
+    return '<label style="display:flex;align-items:center;gap:10px;margin-top:6px;padding:10px 12px;border-radius:4px;cursor:pointer;border:' +
+      (on ? '2px solid #efe6cf' : '1px solid #8a8981') + '" data-plan="' + value + '"><input type="radio" name="plan" value="' + value + '"' + (on ? ' checked' : '') + ' style="margin:0">' +
       '<span style="flex:1"><b>' + name + '</b><br><span class="muted" style="font-size:13px">' + note + '</span></span><b>' + price + '</b></label>';
   }
 
@@ -1646,7 +1650,7 @@ window.BIH_LANGS.de = {
         (SHOP.sub.source === 'stripe' && !life ? shopBtn('shopmanage', 'Manage my subscription', true) : '');
     } else {
       var trial = !SHOP.subRow; // one free trial per person
-      h += '<div class="muted" style="margin:6px 0 2px"><b style="color:#e9ebef">All brands</b>: every brand fills itself in as you type, with real colours, ' +
+      h += '<div class="muted" style="margin:6px 0 2px"><b style="color:#f2efe6">All brands</b>: every brand fills itself in as you type, with real colours, ' +
           'plus barcode scanning (beta) and reading labels from photos.</div>' +
         '<div id="plans" style="margin-top:8px">' +
           planRow('month', 'Monthly', '$2.99 a month', 'Cancel any time', false) +
@@ -1667,8 +1671,8 @@ window.BIH_LANGS.de = {
     }
     if (owned.length && !SHOP.sub) h += '<div class="muted" style="margin-top:8px">Yours: ' + owned.map(function (b) { return esc(b.brand); }).join(', ') + '</div>';
     if (free.length) h += '<div class="muted" style="margin-top:6px">Free for everyone: ' + free.map(esc).join(', ') + '</div>';
-    h += '<div style="margin-top:8px;font-size:13px"><a href="#" id="shoprestore" style="color:#8e95a2">Restore purchases</a></div><div id="shopmsg" class="muted" style="margin-top:6px"></div>';
-    if (SHOP.admin) h += '<div style="margin-top:12px;border-top:1px solid #2b3039;padding-top:10px"><b>Owner</b>' +
+    h += '<div style="margin-top:8px;font-size:13px"><a href="#" id="shoprestore" style="color:#c1beb4">Restore purchases</a></div><div id="shopmsg" class="muted" style="margin-top:6px"></div>';
+    if (SHOP.admin) h += '<div style="margin-top:12px;border-top:1px solid #8a8981;padding-top:10px"><b>Owner</b>' +
       shopBtn('shoppublish', '⬆️ Publish the paint lists to the database', true) + '<div id="pubmsg" class="muted" style="margin-top:6px"></div>' +
       '<div style="margin-top:12px"><b>🎁 Free access</b><div class="muted">Anyone signing in with one of these emails gets every brand, free. Works before or after they sign up.</div>' +
       '<div class="row" style="margin-top:6px"><input id="giftemail" type="email" placeholder="friend@example.com" style="flex:1;min-width:0">' +
@@ -1693,7 +1697,7 @@ window.BIH_LANGS.de = {
       var plan = function () { var c = box.querySelector('input[name=plan]:checked'); return c ? c.value : 'year'; };
       var sync = function () {
         var p = plan();
-        [].forEach.call(box.querySelectorAll('[data-plan]'), function (l) { l.style.border = l.dataset.plan === p ? '2px solid #4f8cff' : '1px solid #2b3039'; });
+        [].forEach.call(box.querySelectorAll('[data-plan]'), function (l) { l.style.border = l.dataset.plan === p ? '2px solid #efe6cf' : '1px solid #8a8981'; });
         all.textContent = p === 'lifetime' ? 'Buy for $39.99' : trialOk ? 'Start 7-day free trial' : 'Get All brands';
         document.getElementById('plannote').textContent = p === 'lifetime' ? 'One payment. Every brand, scanning and photos, for good.'
           : trialOk ? 'Free for 7 days, then ' + (p === 'year' ? '$19.99 a year' : '$2.99 a month') + '. Cancel before then and you won\'t be charged.'
@@ -1853,7 +1857,7 @@ window.BIH_LANGS.de = {
   function errBox(msg) {
     if (/^Script error\.?$|ResizeObserver/i.test(msg)) return; // harmless browser noise
     var d = document.createElement('div');
-    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:200;padding:12px 14px;border-radius:12px;background:#5a1d1d;color:#fff;font:14px system-ui,sans-serif';
+    d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:200;padding:12px 14px;border-radius:4px;background:#5a1d1d;color:#fff;font:14px system-ui,sans-serif';
     d.textContent = '⚠️ ' + msg + ' (version ' + VERSION + ')';
     d.onclick = function () { d.remove(); };
     (document.body || document.documentElement).appendChild(d);
@@ -1888,13 +1892,14 @@ window.BIH_LANGS.de = {
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg: #111317; --surface: #1a1d23; --surface2: #23272f; --line: #2b3039; --text: #e9ebef; --muted: #8e95a2;
-      --accent: #4f8cff; --accent-soft: #4f8cff1f; --good: #22c55e; --bad: #ef4444; --warn: #f5b942; --radius: 14px;
+      --bg: #272725; --surface: #31312f; --surface2: #3b3b38; --line: #5c5c57; --text: #f2efe6; --muted: #c1beb4;
+      --accent: #efe6cf; --accent-fill: #efe6cf; --on: #1c1b18; --edge: #8a8981; --accent-soft: #efe6cf1f; --good: #5fbf7f; --bad: #f08a80; --warn: #f0c674; --radius: 4px; --chrome: #272725;
+      --disp: "Bahnschrift", "Roboto Condensed", "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; margin: 0; background: var(--bg); color: var(--text); -webkit-tap-highlight-color: transparent; }
     .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 20px; background: #111317ee; backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+      padding: 10px 20px; background: var(--chrome); border-bottom: 1px solid var(--line); }
     .logo { font-size: 18px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; }
     .tabs { display: flex; gap: 4px; }
     .tab { display: flex; align-items: center; gap: 6px; background: transparent; color: var(--muted); padding: 8px 14px; font-size: 15px; font-weight: 600; border-radius: 999px; }
@@ -1904,10 +1909,10 @@ window.BIH_LANGS.de = {
     .widepage { max-width: 1280px; margin: 0 auto; padding: 20px 16px; }
 
     /* Buttons and fields */
-    button { padding: 12px 16px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    button { padding: 12px 16px; border: 0; border-radius: 12px; background: var(--accent-fill); color: var(--on); font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; }
     button:disabled { opacity: 0.45; }
     button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
-    .scan { display: block; text-align: center; background: var(--accent); color: #fff; padding: 22px; border-radius: 16px; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px #4f8cff33; }
+    .scan { display: block; text-align: center; background: var(--accent-fill); color: var(--on); padding: 22px; border-radius: 16px; font-size: 20px; font-weight: 700; cursor: pointer;  }
     input[type=file] { display: none; }
     .addbtn { width: 100%; margin-top: 12px; padding: 14px; font-size: 16px; }
     .scanrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -1995,6 +2000,7 @@ window.BIH_LANGS.de = {
     .sum b { color: var(--text); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
     .pc { background: var(--surface); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.1s; }
+    .pc:focus-visible, .ghead:focus-visible, .hsw:focus-visible { outline: 2px solid #efe6cf; outline-offset: 2px; }
     .pc:active { transform: scale(0.98); }
     .pc.out { opacity: 0.45; }
     .pc .swatch { height: 84px; position: relative; }
@@ -2029,11 +2035,11 @@ window.BIH_LANGS.de = {
     .hlrow .grow { flex: 1; min-width: 0; }
     .hlrow .nm { font-weight: 700; font-size: 15px; }
     .hlrow .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
-    .hlrow .why { color: #c3c8d1; font-size: 13px; margin-top: 4px; }
+    .hlrow .why { color: #dedbd1; font-size: 13px; margin-top: 4px; }
     .hlrow .mini { margin-top: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; }
     .badge { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .b-great { background: #22c55e22; color: #86efac; }
-    .b-good { background: #4f8cff22; color: #9cc0ff; }
+    .b-good { background: #efe6cf22; color: #efe6cf; }
     .b-ok { background: #f5b94222; color: #fcd34d; }
     .b-stretch { background: #ef444422; color: #fca5a5; }
     .harm { display: flex; gap: 14px; align-items: flex-start; padding: 12px; margin-top: 8px; border-radius: var(--radius); background: var(--surface); }
@@ -2041,7 +2047,7 @@ window.BIH_LANGS.de = {
     .harm .hname { font-weight: 800; font-size: 15px; }
     .hitem { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 14px; }
     .tap { cursor: pointer; }
-    .kind { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-soft); color: #93c5fd; }
+    .kind { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-soft); color: #efe6cf; }
     /* Home: the collection at a glance */
     .hhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .hhead h2 { margin: 0; font-size: 22px; }
@@ -2051,14 +2057,14 @@ window.BIH_LANGS.de = {
     .hstat .l { color: var(--muted); font-size: 13px; }
     .addpaint { width: 100%; margin: 14px 0 4px; padding: 14px; font-size: 17px; }
     .hsect { margin: 18px 0 8px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
-    .hsect a { font-weight: 400; font-size: 14px; color: #93c5fd; }
+    .hsect a { font-weight: 400; font-size: 14px; color: #efe6cf; }
     .hswatches { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .hsw { flex: none; width: 46px; height: 46px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer; }
     .hrow { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
     .hrow:last-child { border-bottom: 0; }
     .hrow .sw { width: 34px; height: 34px; border-radius: 8px; flex: none; }
     .hrow .grow { flex: 1; min-width: 0; }
-    .tap:hover, .tap:focus-visible { outline: 2px solid var(--muted, #8e95a2); outline-offset: 2px; border-radius: var(--radius); }
+    .tap:hover, .tap:focus-visible { outline: 2px solid var(--muted, #c1beb4); outline-offset: 2px; border-radius: var(--radius); }
     .tsw { flex: none; width: 14px; height: 14px; border-radius: 4px; outline: 1px dashed #ffffff88; outline-offset: 1px; }
     .wheelwrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin-top: 12px; }
     #wheelbox { flex: 0 1 380px; width: 100%; max-width: 380px; margin: 0 auto; }
@@ -2089,7 +2095,7 @@ window.BIH_LANGS.de = {
     /* Shopping list */
     .seg { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
     .seg button { padding: 8px 16px; font-size: 14px; border-radius: 999px; background: transparent; color: var(--muted); }
-    .seg button.on { background: var(--accent); color: #fff; }
+    .seg button.on { background: var(--accent-fill); color: var(--on); }
     .wishrow .sw { width: 40px; height: 40px; border-radius: 10px; }
     .wishrow .acts { display: flex; gap: 8px; margin-top: 8px; }
     .wishrow .acts button { padding: 6px 12px; font-size: 14px; }
@@ -2097,7 +2103,7 @@ window.BIH_LANGS.de = {
 
     /* Recipes */
     .chipsw { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-    .recnotes { margin-top: 6px; color: #c3c8d1; white-space: pre-wrap; }
+    .recnotes { margin-top: 6px; color: #dedbd1; white-space: pre-wrap; }
     .recnotes a { color: var(--accent); }
     .step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-top: 6px; border-radius: 12px; background: var(--surface2); cursor: pointer; }
     .step input[type=checkbox] { flex: none; width: 20px; height: 20px; }
@@ -2109,7 +2115,7 @@ window.BIH_LANGS.de = {
     .addstep { margin-top: 8px; padding: 7px 12px; font-size: 14px; }
     .qa { margin-top: 8px; padding: 10px; border-radius: 12px; background: var(--surface2); border: 1px dashed var(--line); }
     .qa input[type=text] { margin-top: 6px; }
-    .tech { flex: none; min-width: 92px; padding: 3px 8px; border-radius: 8px; background: var(--accent-soft); color: #9cc0ff; font-size: 12px; font-weight: 700; text-align: center; }
+    .tech { flex: none; min-width: 92px; padding: 3px 8px; border-radius: 8px; background: var(--accent-soft); color: #efe6cf; font-size: 12px; font-weight: 700; text-align: center; }
     .estep { margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--surface2); }
     .estep input[type=text] { margin-top: 6px; }
     .erow { display: flex; gap: 6px; }
@@ -2120,7 +2126,7 @@ window.BIH_LANGS.de = {
     /* Painting guides (owner-only test) */
     .gstep { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; padding: 10px 12px; margin-top: 6px; border-radius: 12px; background: var(--surface2); }
     .gstep .grow { flex: 1; min-width: 180px; }
-    .gnum { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .gnum { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-fill); color: var(--on); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
     .gpic { flex: none; width: 84px; height: 84px; object-fit: cover; border-radius: 10px; cursor: zoom-in; }
     .gpic.big { width: 100%; max-width: 460px; height: auto; object-fit: contain; cursor: zoom-out; order: 9; }
     .gline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -2159,25 +2165,90 @@ window.BIH_LANGS.de = {
       .invbar select { flex: 1 1 40%; padding: 9px 10px; font-size: 14px; }
       .invbar input[type=search] { flex-basis: 100%; }
       .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 0; justify-content: space-around;
-        padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: #15181dee; backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--chrome); border-top: 1px solid var(--line); }
       .tab { flex: 1; flex-direction: column; gap: 2px; padding: 6px 0; font-size: 11px; border-radius: 12px; }
       .tab .ti { font-size: 21px; line-height: 1; }
       .tab.on { background: transparent; }
       .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
       .tech { min-width: 70px; }
     }
+
+    /* Look D, "Painter's desk" (2026-12-01): neutral grey, bone buttons, square shapes, big colour blocks */
+    html, body { overflow-x: clip; }
+    .logo, .ptitle, .big, .hhead h2, .hsect, .ghead, .typetitle, .hstat .n { font-family: var(--disp); letter-spacing: 0; }
+    .ptitle, .hhead h2 { font-size: 30px; line-height: 1.1; }
+    .ghead, .hsect { font-size: 20px; }
+    button, label.ghost, .scan, .card, .typebox, .qrow, .addrow .addbig, .addmenu, .pick, .step, .gstep, .estep, .qa, .rgroup, .mixrow, .mixresult,
+    input[type=text], input[type=search], #code, select, textarea, .seg, .seg button, .chip, .nbtn, .badge, .kind, .owned, .tech, .gtag, .hlrow .mini, .dupwarn { border-radius: var(--radius); }
+    input[type=text], input[type=search], select, textarea, button.ghost, label.ghost, .chip, .nbtn { border-color: var(--edge); }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, input[type=text]:focus-visible, input[type=search]:focus-visible, input[type=checkbox]:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    button:disabled { opacity: 1; background: var(--surface2); color: var(--muted); cursor: not-allowed; }
+    .tab, .tab.on { background: transparent; border-radius: 0; }
+    .tab.on { color: var(--text); box-shadow: inset 0 -3px var(--accent); }
+    .tab .ti svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .hstats { display: flex; gap: 24px; }
+    .hstat { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 8px 0; background: transparent; border: 0; }
+    .hstat .l { font-size: 16px; font-weight: 400; }
+    .hswatches { gap: 0; padding: 4px; }
+    .hsw { flex: 1 0 56px; height: 112px; border-radius: 0; border-color: var(--edge); }
+    .pc { border: 1px solid var(--line); transition: none; }
+    .pc .swatch { height: 104px; border-bottom: 1px solid var(--edge); }
+    .sw, .bsw, .hlrow .prev { border: 1px solid var(--edge) !important; }
+    .seg button.on { color: var(--on); }
+    .yes, .no { border-left-width: 1px; }
+    .yes { border-color: var(--good); } .no { border-color: var(--bad); }
+    .flabel, .sect { font-size: 14px; text-transform: none; letter-spacing: 0; }
+    .rgroup .sect { font: 700 20px/1.2 var(--disp); color: var(--text); }
+    .rgroup { background: transparent; padding: 0; }
+    #recview .step { background: transparent; border-bottom: 1px solid var(--line); border-radius: 0; padding: 8px 0; align-items: stretch; }
+    #recview .step > .sw { width: 96px; height: auto; min-height: 88px; border-radius: 0; }
+    #recview .step .grow { align-self: center; }
+    #recview .step .tech { display: block; padding: 0; min-width: 0; background: none; color: var(--text); text-align: left; font: 700 20px/1.2 var(--disp); }
+    .rneed { display: inline-block; padding: 1px 8px; background: var(--accent); color: var(--on); font-size: 14px; font-weight: 700; }
+    .base .bsw, .hlrow .prev { border-radius: 0; }
+    .scan .badge { background: var(--on); color: var(--accent); }
+
+    /* Scribble swatches (2026-12-01): the paint's own flat colour in a hand-scribbled shape, on a bone card */
+    :root { --scr0: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cmask id='m'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath d='M0 0L84 0L0 84Z'/%3E%3C/mask%3E%3Cpath d='M87.9 54.0L88.6 56.6L88.4 59.1L88.4 61.7L86.4 63.9L87.4 66.9L86.5 69.4L82.9 70.4L84.9 74.5L83.7 77.0L82.9 80.0L79.8 80.9L77.6 82.4L76.8 85.7L74.6 87.5L71.8 88.3L69.1 89.0L66.1 89.0L63.3 88.7L60.9 89.6L58.2 89.0L55.6 88.7L53.2 88.1L50.8 89.7L48.4 88.7L45.5 90.7L42.8 91.0L40.1 90.7L37.3 90.3L34.5 89.8L32.4 88.0L30.4 86.0L29.8 82.4L26.1 82.8L25.6 79.5L23.2 78.1L19.8 77.4L18.6 74.9L17.3 72.5L17.5 69.4L15.1 67.4L15.8 64.4L15.8 61.7L15.6 59.1L16.2 56.5L16.3 54.0L17.1 51.6L18.7 49.3L16.2 46.4L16.7 43.9L15.9 40.9L17.4 38.6L19.1 36.5L18.0 32.7L19.7 30.6L21.8 28.7L22.5 25.6L24.9 23.9L27.6 22.8L30.2 21.6L33.1 21.2L36.1 21.4L38.4 20.3L40.4 18.2L42.9 17.4L45.6 17.8L48.1 16.8L50.7 17.0L53.2 18.7L55.7 18.7L58.2 19.1L60.7 19.1L63.4 18.9L65.9 19.6L68.2 20.8L70.6 21.8L74.2 21.1L77.2 21.7L79.3 23.7L81.5 25.5L83.5 27.5L84.7 30.2L85.0 33.4L84.1 37.0L86.7 38.5L85.9 41.7L87.0 44.0L87.3 46.5L88.2 48.9L88.7 51.4Z' mask='url(%23m)'/%3E%3Cpath d='M20.3 67.8Q45.5 47.5 65.8 22.3Q40.6 42.6 20.3 67.8ZM16.5 60.9Q40.4 42.4 58.9 18.5Q34.9 36.9 16.5 60.9ZM18.7 57.3Q39.1 41.1 55.3 20.7Q34.9 36.9 18.7 57.3ZM18.5 55.2Q38.4 40.4 53.2 20.5Q33.3 35.3 18.5 55.2ZM20.2 45.2Q34.1 36.1 43.2 22.2Q29.3 31.3 20.2 45.2ZM20.8 38.4Q30.6 32.6 36.4 22.8Q26.6 28.6 20.8 38.4Z'/%3E%3C/svg%3E"); --scr1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cmask id='m'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath d='M0 0L84 0L0 84Z'/%3E%3C/mask%3E%3Cpath d='M89.0 54.0L88.0 56.5L88.1 59.1L87.2 61.5L86.9 64.0L86.1 66.4L83.1 67.9L86.0 72.1L84.8 74.5L83.8 77.1L83.2 80.2L82.2 83.2L78.1 83.0L76.3 85.1L74.8 87.8L71.4 87.5L69.0 88.9L66.0 88.6L63.0 88.0L60.9 89.6L58.3 89.7L55.8 89.7L53.2 88.1L50.7 89.9L48.3 89.2L45.5 90.8L43.1 89.8L40.7 88.6L37.5 89.9L35.1 88.7L33.5 86.1L30.7 85.6L29.1 83.3L25.9 83.0L23.1 81.9L21.2 79.8L18.7 78.2L17.8 75.4L17.4 72.4L16.8 69.7L16.4 67.0L16.2 64.3L16.4 61.6L17.2 58.9L17.0 56.4L16.8 54.0L16.8 51.5L16.3 49.0L17.2 46.6L16.2 43.7L15.3 40.6L16.4 38.1L18.5 36.2L18.3 32.9L19.8 30.6L21.9 28.7L23.8 26.7L25.5 24.6L27.5 22.6L30.1 21.5L32.7 20.6L35.6 20.4L37.7 18.6L41.1 20.5L43.3 19.0L45.7 18.1L48.2 18.1L50.8 18.3L53.2 20.6L55.4 21.9L58.3 18.4L60.7 19.1L63.4 18.9L66.1 19.0L68.6 20.0L71.9 19.5L75.1 19.7L76.2 23.1L79.9 23.0L81.2 25.8L82.5 28.4L83.5 31.1L85.3 33.2L82.6 37.7L86.7 38.5L87.4 41.1L85.8 44.3L87.1 46.5L88.7 48.8L88.8 51.4Z' mask='url(%23m)'/%3E%3Cpath d='M18.8 61.0Q41.0 43.0 59.0 20.8Q36.8 38.8 18.8 61.0ZM18.8 59.4Q39.7 41.7 57.4 20.8Q36.5 38.5 18.8 59.4ZM18.4 58.6Q40.2 42.2 56.6 20.4Q34.9 36.9 18.4 58.6ZM16.8 48.8Q33.4 35.4 46.8 18.8Q30.3 32.3 16.8 48.8ZM20.0 45.4Q34.3 36.3 43.4 22.0Q29.0 31.0 20.0 45.4ZM20.7 34.8Q29.5 31.5 32.8 22.7Q24.1 26.1 20.7 34.8Z'/%3E%3C/svg%3E"); --scr2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cmask id='m'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath d='M0 0L84 0L0 84Z'/%3E%3C/mask%3E%3Cpath d='M86.8 54.0L85.5 56.3L87.2 58.9L86.2 61.3L86.6 63.9L86.8 66.7L86.7 69.4L86.1 72.1L85.4 74.9L84.3 77.5L83.6 80.5L80.3 81.3L79.0 84.0L75.3 83.9L73.6 86.0L70.9 86.7L68.7 88.2L66.1 88.9L63.4 89.2L61.0 90.1L58.3 89.8L55.9 90.8L53.3 90.2L50.8 88.5L48.1 91.3L45.5 90.7L42.9 90.4L41.3 86.8L37.9 88.9L36.6 85.6L32.7 87.4L29.8 86.9L27.4 85.5L25.0 83.9L22.9 82.1L21.6 79.5L18.5 78.3L18.1 75.2L17.4 72.4L18.7 68.8L16.5 66.9L16.5 64.2L17.3 61.4L16.9 58.9L17.5 56.4L16.4 54.0L15.6 51.5L14.9 48.8L15.4 46.2L15.8 43.6L15.7 40.8L18.3 39.0L17.9 35.9L19.1 33.4L20.7 31.3L21.4 28.3L24.6 27.6L24.8 23.8L26.9 21.9L29.2 20.3L31.8 19.1L35.3 19.8L37.6 18.5L40.6 18.9L43.5 20.0L45.7 18.4L48.2 18.1L50.7 18.2L53.2 18.5L55.8 18.2L58.1 19.2L60.7 19.2L63.0 20.0L66.8 17.4L69.0 19.1L72.0 19.4L73.5 22.1L76.9 22.1L78.1 25.0L80.4 26.6L79.9 30.6L83.8 30.9L85.4 33.1L86.1 35.9L87.5 38.2L87.2 41.2L88.9 43.4L88.4 46.3L88.5 48.9L88.4 51.5Z' mask='url(%23m)'/%3E%3Cpath d='M19.6 64.8Q43.7 45.7 62.8 21.6Q38.7 40.7 19.6 64.8ZM20.1 62.2Q43.0 45.0 60.2 22.1Q37.4 39.4 20.1 62.2ZM19.0 59.7Q40.8 42.8 57.7 21.0Q35.9 37.9 19.0 59.7ZM15.9 48.9Q34.0 36.0 46.9 17.9Q28.8 30.8 15.9 48.9ZM18.7 44.2Q33.2 35.2 42.2 20.7Q27.7 29.7 18.7 44.2ZM19.2 34.7Q28.4 30.4 32.7 21.2Q23.6 25.6 19.2 34.7Z'/%3E%3C/svg%3E"); --scr3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cmask id='m'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath d='M0 0L84 0L0 84Z'/%3E%3C/mask%3E%3Cpath d='M87.1 54.0L87.5 56.5L87.8 59.0L87.7 61.6L87.8 64.3L87.8 67.0L87.1 69.6L85.8 72.0L86.6 75.6L85.4 78.3L83.7 80.6L80.3 81.3L78.4 83.4L75.8 84.4L72.5 84.4L70.1 85.3L68.6 88.0L65.9 88.5L63.4 89.1L61.2 90.7L58.3 89.5L55.9 90.8L53.3 91.2L50.7 90.1L48.3 89.3L45.6 90.1L43.3 89.0L40.6 89.1L37.8 89.1L35.4 87.9L32.6 87.6L29.4 87.4L26.6 86.5L24.4 84.7L21.9 83.0L22.2 79.0L20.0 77.3L18.0 75.2L18.5 71.8L20.4 68.1L17.8 66.5L18.7 63.6L16.7 61.5L18.1 58.8L15.5 56.6L17.3 54.0L15.1 51.4L15.8 48.9L16.2 46.4L15.9 43.7L16.9 41.2L19.3 39.4L18.0 35.9L19.9 34.0L21.0 31.5L23.4 30.0L23.1 26.1L24.7 23.6L27.6 22.8L28.9 19.7L32.1 19.5L35.2 19.5L37.8 18.9L40.7 19.1L44.0 21.7L45.8 18.6L48.3 19.1L50.8 18.3L53.2 18.6L55.8 17.6L58.5 17.1L61.2 17.2L63.7 18.1L65.7 20.1L67.9 21.5L71.8 19.6L74.3 20.9L76.1 23.1L78.4 24.7L80.6 26.4L82.7 28.3L83.7 31.0L86.0 32.7L86.7 35.5L87.9 38.0L88.2 40.8L87.1 43.9L88.5 46.2L85.7 49.3L84.9 51.7Z' mask='url(%23m)'/%3E%3Cpath d='M19.4 68.4Q44.8 46.8 66.4 21.4Q41.0 43.0 19.4 68.4ZM17.1 62.8Q41.5 43.5 60.8 19.1Q36.5 38.5 17.1 62.8ZM19.6 57.3Q40.1 42.1 55.3 21.6Q34.8 36.8 19.6 57.3ZM18.6 52.6Q37.4 39.4 50.6 20.6Q31.8 33.8 18.6 52.6ZM17.7 47.1Q34.2 36.2 45.1 19.7Q28.6 30.6 17.7 47.1ZM20.2 36.7Q29.2 31.2 34.7 22.2Q25.8 27.8 20.2 36.7Z'/%3E%3C/svg%3E"); }
+    .pc { border-radius: 12px; border-color: var(--edge); background: var(--accent); }
+    .pc .info { background: var(--accent); color: var(--on); padding-top: 2px; }
+    .pc .nm { font-size: 16px; }
+    .pc .meta { color: #55534c; font-size: 14px; }
+    .pc .kind { background: var(--on); color: var(--accent); }
+    .pc .swatch { height: 120px; border-bottom: 0; background: none !important; }
+    .hsw { position: relative; flex: none; width: 56px; height: 56px; border: 0; border-radius: 10px; background: none !important; }
+    #recview .step > .sw { position: relative; width: 88px; min-height: 0; height: 88px; align-self: center; border: 0 !important; border-radius: 0; background: none !important; }
+    .pc .swatch::before, .hsw::before, #recview .step > .sw::before, .pc .swatch.guess::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--sw);
+      -webkit-mask: var(--scr0) center / contain no-repeat; mask: var(--scr0) center / contain no-repeat; }
+    .pc .swatch::before, .pc .swatch.guess::after { inset: 8px 8px 0; }
+    .pc .swatch.guess::after { background: repeating-linear-gradient(135deg, #ffffff38 0 6px, transparent 6px 12px); }
+    .pc .swatch, .hsw, #recview .step > .sw { filter: var(--swe, none); }
+    .pc:nth-child(4n+2) .swatch::before, .pc:nth-child(4n+2) .swatch::after, .hsw:nth-child(4n+2)::before, #recview .step:nth-child(4n+2) > .sw::before { -webkit-mask-image: var(--scr1); mask-image: var(--scr1); }
+    .pc:nth-child(4n+3) .swatch::before, .pc:nth-child(4n+3) .swatch::after, .hsw:nth-child(4n+3)::before, #recview .step:nth-child(4n+3) > .sw::before { -webkit-mask-image: var(--scr2); mask-image: var(--scr2); }
+    .pc:nth-child(4n) .swatch::before, .pc:nth-child(4n) .swatch::after, .hsw:nth-child(4n)::before, #recview .step:nth-child(4n) > .sw::before { -webkit-mask-image: var(--scr3); mask-image: var(--scr3); }
+    .pc .qb { z-index: 1; }
+    .hswatches { gap: 8px; padding: 2px; }
+    .racts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .racts button { margin: 0; min-height: 44px; padding: 8px 12px; font-size: 14px; }
+    @media (max-width: 700px) {
+      .tab { font-size: 13px; }
+      .tab.on { box-shadow: inset 0 3px var(--accent); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
   <header class="top">
-    <div class="logo">🎨 Bad Influence Hobby</div>
+    <div class="logo">Bad Influence Hobby</div>
     <nav class="tabs">
-      <button class="tab" id="tab-scan" onclick="go('scan')"><span class="ti">🏠</span><span>Home</span></button>
-      <button class="tab" id="tab-inv" onclick="go('inv')"><span class="ti">🗂️</span><span>Paints</span></button>
-      <button class="tab" id="tab-eq" onclick="go('eq')"><span class="ti">🔁</span><span>Match</span></button>
-      <button class="tab" id="tab-hl" onclick="go('hl')"><span class="ti">🎨</span><span>Colours</span></button>
-      <button class="tab" id="tab-rec" onclick="go('rec')"><span class="ti">📋</span><span>Recipes</span></button>
-      <button class="tab" id="tab-guide" onclick="go('guide')" hidden><span class="ti">📖</span><span>Guides</span></button>
+      <button class="tab" id="tab-scan" onclick="go('scan')"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></span><span>Home</span></button>
+      <button class="tab" id="tab-inv" onclick="go('inv')"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v4l2 3v11H6V10l2-3zM6 14h12"/></svg></span><span>Paints</span></button>
+      <button class="tab" id="tab-eq" onclick="go('eq')"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></span><span>Match</span></button>
+      <button class="tab" id="tab-hl" onclick="go('hl')"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><span>Colours</span></button>
+      <button class="tab" id="tab-rec" onclick="go('rec')"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg></span><span>Recipes</span></button>
+      <button class="tab" id="tab-guide" onclick="go('guide')" hidden><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M3 4h7l2 2 2-2h7v14h-7l-2 2-2-2H3z"/></svg></span><span>Guides</span></button>
     </nav>
   </header>
 
@@ -2192,7 +2263,7 @@ window.BIH_LANGS.de = {
   <section id="eq" class="midpage" hidden>
     <div class="ptitle">Paint equivalents</div>
     <div class="muted">Search any paint from any brand. I'll show which of your paints are the same colour, and the closest match in every other brand.</div>
-    <input type="search" id="eqq" placeholder="🔍 e.g. Mephiston Red, 70.950, Speedpaint Hardened Leather" oninput="eqSearch()">
+    <input type="search" id="eqq" aria-label="Search any paint" placeholder="🔍 e.g. Mephiston Red, 70.950, Speedpaint Hardened Leather" oninput="eqSearch()">
     <div id="eqpicks"></div>
     <div id="eqout"></div>
   </section>
@@ -2219,7 +2290,7 @@ window.BIH_LANGS.de = {
 
     <div class="ptitle" style="margin-top:34px">Shades, highlights &amp; harmonies</div>
     <div class="muted">Pick a paint. I'll look through all your paints for the best recess shade, edge highlight and glaze, plus colours that go with it.</div>
-    <input type="search" id="hq" placeholder="🔍 Base paint, e.g. Mephiston Red" oninput="hlSearch()">
+    <input type="search" id="hq" aria-label="Base paint" placeholder="🔍 Base paint, e.g. Mephiston Red" oninput="hlSearch()">
     <div id="hpicks"></div>
     <div id="hout"></div>
   </section>
@@ -2229,10 +2300,10 @@ window.BIH_LANGS.de = {
     <div id="wishview" hidden></div>
     <div id="ownview">
     <div class="invbar">
-      <input type="search" id="iq" placeholder="🔍 Try “yellows” or “citadel contrast”" oninput="renderInv()">
-      <select id="ibrand" onchange="renderInv()"><option value="">All brands</option></select>
-      <select id="itype" onchange="renderInv()"><option value="">All types</option></select>
-      <select id="isort" onchange="renderInv()">
+      <input type="search" id="iq" aria-label="Search your paints" placeholder="🔍 Try “yellows” or “citadel contrast”" oninput="renderInv()">
+      <select id="ibrand" aria-label="Filter by brand" onchange="renderInv()"><option value="">All brands</option></select>
+      <select id="itype" aria-label="Filter by type" onchange="renderInv()"><option value="">All types</option></select>
+      <select id="isort" aria-label="Sort your paints" onchange="renderInv()">
         <option value="colour">Sort by colour</option>
         <option value="name">Sort by name</option>
         <option value="brand">Sort by brand</option>
@@ -2451,7 +2522,7 @@ window.BIH_LANGS.de = {
     var locked = window.pcLocked ? window.pcLocked(b) : '';
     if (locked) { h.innerHTML = lockedNote(locked, 'Or carry on filling it in by hand.'); return; }
     if (window.pcCloud) { h.innerHTML = ''; return; } // no list for this brand: just fill it in by hand
-    h.innerHTML = 'I don\'t have a paint list for ' + esc(b) + ' yet. <a href="#" style="color:#93c5fd" onclick="openBrandBox(el(\'fbrand\').value);return false">Add the brand</a> so its paints get recognised.';
+    h.innerHTML = 'I don\'t have a paint list for ' + esc(b) + ' yet. <a href="#" style="color:#efe6cf" onclick="openBrandBox(el(\'fbrand\').value);return false">Add the brand</a> so its paints get recognised.';
   }
   function lockedNote(brand, after) {
     if (window.pcStoreApp) return esc(brand) + '\'s paint list isn\'t included in your account, so fill this one in by hand.'; // Google Play app: no buying
@@ -3505,7 +3576,7 @@ window.BIH_LANGS.de = {
     if (!INV) { box.innerHTML = '<div class="muted" style="padding:10px 0">Loading your paints…</div>'; fetchInv().then(homeRender, function () {}); return; }
     var owned = INV.filter(function (p) { return Number(p.qty) > 0; }), usedUp = INV.length - owned.length, toBuy = (WISH || []).length;
     var recent = INV.slice().sort(function (a, b) { return b.row - a.row; }).slice(0, 10);
-    var h = '<div class="hhead"><h2>Your paints</h2><button type="button" class="ghost" onclick="go(\'inv\')" aria-label="Search your paints">🔍</button></div>';
+    var h = '<div class="hhead"><h2>Your paints</h2><button type="button" class="ghost" onclick="go(\'inv\')" aria-label="Search your paints"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:block"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></button></div>';
     if (!INV.length) {
       h += '<div class="card"><div class="big">Start your collection</div><div class="muted">Add the paints you own, and the app tells you what you have, what goes together, and what to buy.</div></div>';
     } else {
@@ -3851,7 +3922,7 @@ window.BIH_LANGS.de = {
       return text.every(function (w) { return hay.indexOf(normName(w)) !== -1; }) &&
         (!fams.length || fams.some(function (f) { return p.fams[f]; }));
     }).length;
-    var outNote = hiddenOut ? ' <a href="#" style="color:#93c5fd" onclick="el(\'iout\').checked=true;renderInv();return false">' +
+    var outNote = hiddenOut ? ' <a href="#" style="color:#efe6cf" onclick="el(\'iout\').checked=true;renderInv();return false">' +
       'Show ' + hiddenOut + ' used-up ' + one('paints', hiddenOut) + '</a>' : '';
     if (n) el('isum').innerHTML += outNote ? ' ·' + outNote : '';
 
@@ -3865,7 +3936,7 @@ window.BIH_LANGS.de = {
           var grp = list.filter(function (x) { return x.main === cur; });
           var gb = grp.reduce(function (t, x) { return t + (Number(x.qty) || 0); }, 0);
           var f = FAMILIES.filter(function (x) { return x[0] === cur; })[0];
-          cards += '<div class="ghead"' + (f ? ' onclick="toggleChip(\'' + f[0] + '\')" title="Show only ' + f[1].toLowerCase() + '"' : '') + '>' +
+          cards += '<div class="ghead"' + (f ? ' role="button" tabindex="0" data-fam="' + f[0] + '" onclick="toggleChip(\'' + f[0] + '\')" title="Show only ' + f[1].toLowerCase() + '"' : '') + '>' +
             '<span class="dot" style="background:' + (f ? f[2] : '#3a3d45') + '"></span>' + (f ? f[1] : 'Other colours') +
             ' <span class="n">' + grp.length + ' ' + one('paints', grp.length) + ' · ' + gb + ' ' + one('bottles', gb) + '</span></div>';
         }
@@ -3901,14 +3972,19 @@ window.BIH_LANGS.de = {
     renderInv();
   }
 
+  function swVars(bg, hex) {
+    var n = /^#[0-9a-f]{6}$/i.test(hex || '') ? parseInt(hex.slice(1), 16) : -1;
+    var L = n < 0 ? 128 : 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255);
+    return 'background:' + bg + ';--sw:' + bg + (L < 40 || L > 215 ? ';--swe:drop-shadow(0 0 .6px #8a8981) drop-shadow(0 0 .6px #8a8981)' : '');
+  }
   function swatchStyle(p) {
-    if (p.hex) return p.fams.metal ? 'background:linear-gradient(135deg,' + p.hex + ',#ffffffaa 50%,' + p.hex + ')' : 'background:' + p.hex;
+    if (p.hex) return swVars(p.fams.metal ? 'linear-gradient(135deg,' + p.hex + ',#ffffffaa 50%,' + p.hex + ')' : p.hex, p.hex);
     var f = FAMILIES.filter(function (x) { return p.fams[x[0]]; })[0];
-    return 'background:' + (f ? f[2] : '#3a3d45');
+    return swVars(f ? f[2] : '#3a3d45', f ? f[2] : '');
   }
 
   function cardHtml(p) {
-    return '<div class="pc' + (Number(p.qty) > 0 ? '' : ' out') + '" id="pc' + p.row + '" onclick="paintDetail(' + p.row + ')">' +
+    return '<div class="pc' + (Number(p.qty) > 0 ? '' : ' out') + '" role="button" tabindex="0" id="pc' + p.row + '" onclick="paintDetail(' + p.row + ')">' +
       '<div class="swatch' + (p.hex ? '' : ' guess') + '" style="' + swatchStyle(p) + '" title="' +
         (p.hex ? 'Tap for quantity, type, shades, highlights and harmonies' : 'Colour guessed from the name') + '">' +
         '<span class="qb" id="iqv' + p.row + '">' + qtyLabel(p.qty) + '</span></div>' +
@@ -4238,9 +4314,9 @@ window.BIH_LANGS.de = {
     // Names of the primary and secondary colours around the outside
     [0, 2, 4, 6, 8, 10].forEach(function (i) {
       var p = xy(i * 30, 180);
-      svg += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#9aa0aa">' + SLICES[i].toUpperCase() + '</text>';
+      svg += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#c1beb4">' + SLICES[i].toUpperCase() + '</text>';
     });
-    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="36" fill="#1d2026"/><text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" fill="#9aa0aa">tap a colour</text>';
+    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="36" fill="#31312f"/><text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" fill="#c1beb4">tap a colour</text>';
     el('wheel').innerHTML = '<svg viewBox="0 0 380 380" role="img" aria-label="Painter\'s colour wheel">' + svg + '</svg>';
     el('wneutral').innerHTML = NEUTRALS.map(function (n, j) {
       return '<button type="button" class="nbtn' + (wheelSel && wheelSel.n === j ? ' on' : '') + '" onclick="neutralPick(' + j + ')"><span class="dot" style="background:' + n[1] + '"></span>' + n[0] + '</button>';
@@ -4369,7 +4445,7 @@ window.BIH_LANGS.de = {
     el('mixrows').innerHTML = MIX.map(function (r, i) {
       var remove = MIX.length > 2 ? '<button type="button" class="ghost" title="Remove" onclick="mixRemove(' + i + ')">✕</button>' : '';
       if (!r.p) {
-        return '<div class="mixrow"><input type="search" placeholder="Paint ' + (i + 1) + ': e.g. Mephiston Red, 70.950" oninput="mixFind(' + i + ', this.value)">' +
+        return '<div class="mixrow"><input type="search" aria-label="Mix paint ' + (i + 1) + '" placeholder="Paint ' + (i + 1) + ': e.g. Mephiston Red, 70.950" oninput="mixFind(' + i + ', this.value)">' +
           remove + '</div><div id="mixfind' + i + '"></div>';
       }
       return '<div class="mixrow"><span class="sw" style="background:' + r.p.hex + '"></span>' +
@@ -4532,7 +4608,7 @@ window.BIH_LANGS.de = {
       el('recview').innerHTML = ''; // the Recipes tab redraws with the change
       var n = list.map(function (x) { return x.name; }).indexOf(existing ? existing.name : name);
       el('torec').innerHTML = '<div class="hint">✅ Added to <b>' + esc(existing ? existing.name : name) + '</b>. ' +
-        (n >= 0 ? '<a href="#" style="color:#93c5fd" onclick="closeDetail(); go(\'rec\'); recShow(' + n + '); return false">Open the recipe</a>' : '') + '</div>';
+        (n >= 0 ? '<a href="#" style="color:#efe6cf" onclick="closeDetail(); go(\'rec\'); recShow(' + n + '); return false">Open the recipe</a>' : '') + '</div>';
     }).withFailureHandler(function (e) { btn.disabled = false; msg.textContent = '⚠️ ' + (e && e.message || e); })
       .saveRecipe({ name: existing ? existing.name : name, notes: existing ? existing.notes : '', steps: steps }, existing ? existing.name : '');
   }
@@ -4606,6 +4682,7 @@ window.BIH_LANGS.de = {
 
   function closeDetail() {
     if (el('pdetail')) el('pdetail').hidden = true;
+    if (detailFrom) { var from = detailFrom.isConnected ? detailFrom : (detailFrom.id && el(detailFrom.id)); detailFrom = null; if (from) from.focus(); }
     document.body.style.overflow = '';
   }
 
@@ -5241,17 +5318,28 @@ window.BIH_LANGS.de = {
 
   function recStepHtml(s) {
     var res = resolvePaint(s.paint, s.brand);
-    return '<div class="step"><span class="tech">' + esc(s.technique || 'Step') + '</span>' +
-      (s.paint ? '<span class="sw" style="background:' + (res && res.hex || 'transparent') + '"></span>' : '') +
-      '<span class="grow">' + (s.paint ? '<b>' + esc(s.paint) + '</b>' + (s.brand ? ' <span class="muted">' + esc(canonicalBrand(s.brand)) + '</span>' : '') : '') +
-      (s.notes ? '<div class="muted" data-no-i18n>' + esc(s.notes) + '</div>' : '') + '</span></div>';
+    var have = !!(res && res.own && Number(res.own.qty) > 0), b = canonicalBrand(s.brand), acts = '';
+    if (s.paint && INV) {
+      acts = have ? '<div class="muted">You own this</div>' : '<div><span class="rneed">Need this</span></div>';
+      if (!have) {
+        RECREF.push({ brand: b, name: String(s.paint).trim(), range: (res && res.range) || '' });
+        acts += '<div class="racts">' + wishBtn(RECREF[RECREF.length - 1], 'Want', 'Add to shopping list') +
+          (res && res.hex ? '<button type="button" class="ghost" onclick="recMatch(' + (RECREF.length - 1) + ')">Find a match</button>' : '') + '</div>';
+      }
+    }
+    return '<div class="step">' +
+      (s.paint ? '<span class="sw" style="' + swVars(res && res.hex || 'transparent', res && res.hex) + '"></span>' : '') +
+      '<span class="grow"><span class="tech">' + esc(s.technique || 'Step') + '</span>' + (s.paint ? '<b>' + esc(s.paint) + '</b>' + (s.brand ? ' <span class="muted">' + esc(canonicalBrand(s.brand)) + '</span>' : '') : '') +
+      (s.notes ? '<div class="muted" data-no-i18n>' + esc(s.notes) + '</div>' : '') + acts + '</span></div>';
   }
+  var RECREF = [];
+  function recMatch(i) { var p = RECREF[i]; if (p) eqOpen(p.brand, p.name, p.range); }
 
   // A recipe is shown as one box per part (Cape, Gun, Base…), each with its steps in order.
   function recShow(i) {
     var r = RECIPES[i];
     var html = '<div class="row" style="margin-top:0"><button class="ghost" onclick="recList()">← All recipes</button>' +
-      '<button class="ghost" onclick="recEdit(' + i + ')">✏️ Edit</button></div>' +
+      '<button class="ghost" onclick="recEdit(' + i + ')">Edit</button></div>' +
       '<div class="ptitle" style="margin-top:14px">' + esc(r.name) + '</div>' +
       (r.notes ? '<div class="recnotes" data-no-i18n>' + linkify(esc(r.notes)) + '</div>' : '');
     recSections(r).forEach(function (sec, k) {
@@ -5555,6 +5643,18 @@ window.BIH_LANGS.de = {
   }
 
   el('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(this.value); });
+
+  // Keyboard: Enter or Space opens a focused paint card or swatch, and a colour heading filters.
+  var detailFrom = null;
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat || !t.matches || !t.matches('.pc, .ghead[data-fam], .hsw')) return;
+    e.preventDefault();
+    t.click();
+    var d = el('pdetail'), fam = t.getAttribute('data-fam');
+    if (d && !d.hidden) { detailFrom = t; var back = d.querySelector('button'); if (back) back.focus(); }
+    else if (fam) { var h = document.querySelector('.chip.on'); if (h) h.focus(); }
+  });
 
   // Start on My paints on a computer, on Scan on a phone; ?view=inv, ?view=scan or ?view=hl picks one.
   // Coming back to the app after a while (say, after adding a paint on another device): reload your data.

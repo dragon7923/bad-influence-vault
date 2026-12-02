@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Test Bad Influence Hobby</title>
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#272725">
   <link rel="icon" href="icon-192.png">
   <style>
-    body { margin: 0; background: #111317; color: #e9ebef; font: 17px/1.5 system-ui, sans-serif; }
+    body { margin: 0; background: #272725; color: #f2efe6; font: 17px/1.5 system-ui, sans-serif; }
     main { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }
     h1 { font-size: 26px; margin: 0 0 6px; }
-    p { color: #c9ced6; margin: 6px 0; }
-    .muted { color: #8e95a2; font-size: 14px; }
-    .step { background: #1a1d23; border: 1px solid #2b3039; border-radius: 14px; padding: 16px; margin-top: 14px; }
-    .num { display: inline-block; width: 28px; height: 28px; border-radius: 50%; background: #4f8cff; color: #fff;
+    p { color: #dedbd1; margin: 6px 0; }
+    .muted { color: #c1beb4; font-size: 14px; }
+    .step { background: #31312f; border: 1px solid #5c5c57; border-radius: 14px; padding: 16px; margin-top: 14px; }
+    .num { display: inline-block; width: 28px; height: 28px; border-radius: 4px; background: #efe6cf; color: #1c1b18;
            text-align: center; line-height: 28px; font-weight: 700; margin-right: 8px; }
     .step > b { font-size: 18px; }
-    .btn { display: block; margin-top: 12px; padding: 14px; border-radius: 12px; background: #4f8cff; color: #fff;
+    .btn { display: block; margin-top: 12px; padding: 14px; border-radius: 4px; background: #efe6cf; color: #1c1b18;
            text-align: center; text-decoration: none; font-weight: 700; font-size: 17px; }
-    .done .btn { background: #2b3039; }
+    .done .btn { background: #5c5c57; }
     .done .num { background: #22c55e; }
-    a { color: #7fb0ff; }
+    a { color: #efe6cf; }
     /* "What you'll see" pictures: simple drawings of the Google pages, so they know what to tap. */
     .pic { margin-top: 12px; background: #fff; color: #202124; border-radius: 12px; padding: 14px; font: 14px/1.4 Arial, sans-serif; position: relative; }
-    .pic .cap { position: absolute; top: -9px; left: 12px; background: #8e95a2; color: #fff; font: 700 11px system-ui, sans-serif;
+    .pic .cap { position: absolute; top: -9px; left: 12px; background: #3b3b38; color: #f2efe6; font: 700 11px system-ui, sans-serif;
                 padding: 1px 8px; border-radius: 9px; }
     .pic h4 { margin: 4px 0 10px; font: 400 18px Arial, sans-serif; }
     .pic .field { border: 1px solid #dadce0; border-radius: 4px; padding: 8px 10px; margin: 6px 0; color: #5f6368; }
@@ -35,57 +35,75 @@
     .pic .arrow { color: #b45309; font-weight: 700; font-size: 13px; }
     .pic .icon { width: 44px; height: 44px; border-radius: 10px; background: #13151a; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; vertical-align: middle; margin-right: 10px; }
     .pic .play { color: #5f6368; font-size: 13px; margin-bottom: 8px; }
+    a:focus-visible, select:focus-visible { outline: 3px solid #efe6cf; outline-offset: 2px; }
   </style>
 </head>
 <body>
 <main>
-  <h1>🎨 Test Bad Influence Hobby</h1>
-  <p>Thanks for helping! Do this <b>on your Android phone</b>, using the same Gmail that your Play Store uses. Open this page in <b>Chrome</b>. Three steps, in order:</p>
+  <div style="text-align:right;font-size:14px;color:#c1beb4"><label>🌐 <select id="lang" style="background:transparent;color:inherit;border:1px solid #5c5c57;border-radius:8px;padding:3px 6px;font:inherit">
+    <option value="en">English</option><option value="de">Deutsch</option></select></label></div>
+  <h1 data-de="Bad Influence Hobby testen">Test Bad Influence Hobby</h1>
+  <p data-de="Danke fürs Helfen! Mach das <b>auf deinem Android-Handy</b>, mit derselben Gmail-Adresse, die dein Play Store nutzt. Öffne diese Seite in <b>Chrome</b>. Drei Schritte, der Reihe nach:">Thanks for helping! Do this <b>on your Android phone</b>, using the same Gmail that your Play Store uses. Open this page in <b>Chrome</b>. Three steps, in order:</p>
 
   <div class="step" id="s1">
-    <span class="num">1</span><b>Join the tester group</b>
-    <p class="muted">Make sure you're signed in to Google with the Gmail your phone's Play Store uses. Tap the button, then <b>Join group</b>.</p>
-    <div class="pic"><span class="cap">WHAT YOU'LL SEE</span>
+    <span class="num">1</span><b data-de="Der Testergruppe beitreten">Join the tester group</b>
+    <p class="muted" data-de="Sorg dafür, dass du bei Google mit der Gmail-Adresse angemeldet bist, die der Play Store deines Handys nutzt. Tippe auf den Button und dann auf <b>Gruppe beitreten</b>.">Make sure you're signed in to Google with the Gmail your phone's Play Store uses. Tap the button, then <b>Join group</b>.</p>
+    <div class="pic"><span class="cap" data-de="SO SIEHT ES AUS">WHAT YOU'LL SEE</span>
       <div class="play">Google Groups</div>
       <h4>bad-influence-hobby-testers</h4>
-      <span class="gbtn tap" style="background:#1a73e8">Join group</span>
-      <div class="arrow">↑ tap this, then confirm if it asks</div>
+      <span class="gbtn tap" style="background:#1a73e8" data-de="Gruppe beitreten">Join group</span>
+      <div class="arrow" data-de="↑ hier tippen, dann bestätigen, falls gefragt">↑ tap this, then confirm if it asks</div>
     </div>
-    <a class="btn" target="_blank" rel="noopener" href="https://groups.google.com/g/bad-influence-hobby-testers">Join the tester group</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://groups.google.com/g/bad-influence-hobby-testers" data-de="Der Testergruppe beitreten">Join the tester group</a>
   </div>
 
   <div class="step" id="s2">
-    <span class="num">2</span><b>Join the test</b>
-    <p class="muted">After joining the group: tap the button, then <b>Become a tester</b>. If it says "App not available", wait a few minutes and try again.</p>
-    <div class="pic"><span class="cap">WHAT YOU'LL SEE</span>
+    <span class="num">2</span><b data-de="Dem Test beitreten">Join the test</b>
+    <p class="muted" data-de="Nach dem Beitritt zur Gruppe: Tippe auf den Button und dann auf <b>Tester werden</b>. Wenn dort &quot;App nicht verfügbar&quot; steht, warte ein paar Minuten und versuch es noch einmal.">After joining the group: tap the button, then <b>Become a tester</b>. If it says "App not available", wait a few minutes and try again.</p>
+    <div class="pic"><span class="cap" data-de="SO SIEHT ES AUS">WHAT YOU'LL SEE</span>
       <div class="play">Google Play</div>
       <div><span class="icon">🎨</span><b>Bad Influence Hobby</b></div>
-      <p style="color:#202124;margin:10px 0">Become a tester: you'll get early versions of this app before they're public.</p>
-      <span class="gbtn tap">Become a tester</span>
-      <div class="arrow">↑ tap this, then wait for "You're now a tester"</div>
+      <p style="color:#202124;margin:10px 0" data-de="Tester werden: Du bekommst frühe Versionen dieser App, bevor sie öffentlich sind.">Become a tester: you'll get early versions of this app before they're public.</p>
+      <span class="gbtn tap" data-de="Tester werden">Become a tester</span>
+      <div class="arrow" data-de="↑ hier tippen, dann auf &quot;Du bist jetzt Tester&quot; warten">↑ tap this, then wait for "You're now a tester"</div>
     </div>
-    <a class="btn" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/com.badinfluencehobby.app">Become a tester</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/com.badinfluencehobby.app" data-de="Tester werden">Become a tester</a>
   </div>
 
   <div class="step" id="s3">
-    <span class="num">3</span><b>Install the app</b>
-    <p class="muted">Install it from Google Play. If it isn't there yet, wait an hour and try again.</p>
-    <div class="pic"><span class="cap">WHAT YOU'LL SEE</span>
-      <div class="play">Google Play Store app</div>
-      <div><span class="icon">🎨</span><b>Bad Influence Hobby (Early access)</b></div>
-      <div style="margin-top:12px"><span class="gbtn tap" style="display:block;text-align:center">Install</span></div>
-      <div class="arrow">↑ tap Install, then Open</div>
+    <span class="num">3</span><b data-de="App installieren">Install the app</b>
+    <p class="muted" data-de="Installiere sie über Google Play. Wenn sie noch nicht da ist, warte eine Stunde und versuch es noch einmal.">Install it from Google Play. If it isn't there yet, wait an hour and try again.</p>
+    <div class="pic"><span class="cap" data-de="SO SIEHT ES AUS">WHAT YOU'LL SEE</span>
+      <div class="play" data-de="Google Play Store-App">Google Play Store app</div>
+      <div><span class="icon">🎨</span><b data-de="Bad Influence Hobby (Early Access)">Bad Influence Hobby (Early access)</b></div>
+      <div style="margin-top:12px"><span class="gbtn tap" style="display:block;text-align:center" data-de="Installieren">Install</span></div>
+      <div class="arrow" data-de="↑ auf Installieren tippen, dann auf Öffnen">↑ tap Install, then Open</div>
     </div>
-    <a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.badinfluencehobby.app">Open in Google Play</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.badinfluencehobby.app" data-de="In Google Play öffnen">Open in Google Play</a>
   </div>
 
   <div class="step">
-    <b>Then</b>
-    <p>Open the app and sign in with your email (it sends you a code). Please keep it installed for <b>14 days</b> and open it now and then.</p>
-    <p class="muted">Questions or feedback: <a href="mailto:support@badinfluencehobby.com">support@badinfluencehobby.com</a></p>
+    <b data-de="Danach">Then</b>
+    <p data-de="Öffne die App und melde dich mit deiner E-Mail an (sie schickt dir einen Code). Bitte lass sie <b>14 Tage</b> installiert und öffne sie ab und zu.">Open the app and sign in with your email (it sends you a code). Please keep it installed for <b>14 days</b> and open it now and then.</p>
+    <p class="muted" data-de="Fragen oder Feedback: <a href=&quot;mailto:support@badinfluencehobby.com&quot;>support@badinfluencehobby.com</a>">Questions or feedback: <a href="mailto:support@badinfluencehobby.com">support@badinfluencehobby.com</a></p>
   </div>
 </main>
 <script>
+  // Languages: same choice as the app (saved as "bih-lang"), else German when the phone is set to German.
+  (function () {
+    var lang = 'en';
+    try { lang = localStorage.getItem('bih-lang') || ''; } catch (e) {}
+    if (lang !== 'en' && lang !== 'de') lang = /^de/i.test(navigator.language || '') ? 'de' : 'en';
+    var sel = document.getElementById('lang');
+    sel.value = lang;
+    sel.onchange = function () { try { localStorage.setItem('bih-lang', sel.value); } catch (e) {} location.reload(); };
+    if (lang === 'de') {
+      document.documentElement.lang = 'de';
+      document.documentElement.setAttribute('translate', 'no');
+      document.title = 'Bad Influence Hobby testen';
+      document.querySelectorAll('[data-de]').forEach(function (e) { e.innerHTML = e.getAttribute('data-de'); });
+    }
+  })();
   // Grey out a step once its button has been tapped, so it's clear what's next.
   document.querySelectorAll('.step .btn').forEach(function (b) {
     b.addEventListener('click', function () { b.closest('.step').classList.add('done'); });
