@@ -326,7 +326,14 @@ window.BIH_LANGS.de = {
     "Couldn't reach the server. Try again in a moment.": 'Server nicht erreichbar. Versuch es gleich noch einmal.', 'You are offline.': 'Du bist offline.',
     "That sign-in link has expired or was already used. Enter your email and we'll send a new one.":
       'Dieser Anmeldelink ist abgelaufen oder wurde schon benutzt. Gib deine E-Mail ein, dann schicken wir dir einen neuen.',
-    'Signed in as': 'Angemeldet als', 'Sign out': 'Abmelden', 'Privacy': 'Datenschutz', 'Credits': 'Danksagungen',
+    'Signed in as': 'Angemeldet als', 'Sign out': 'Abmelden', 'Privacy': 'Datenschutz', 'Credits': 'Danksagungen', 'Export my paints': 'Meine Farben exportieren', 'There are no paints to export yet.': 'Es gibt noch keine Farben zum Exportieren.',
+    'API key for your AI': 'API-Schlüssel für deine KI', 'Make a key': 'Schlüssel erstellen', 'Make a new key': 'Neuen Schlüssel erstellen',
+    'Your new key': 'Dein neuer Schlüssel', 'Copy key': 'Schlüssel kopieren', 'Copy setup address': 'Einrichtungsadresse kopieren',
+    'Setup address': 'Einrichtungsadresse', 'How to add it to ChatGPT': 'So fügst du ihn in ChatGPT hinzu', 'Turn off my key': 'Meinen Schlüssel abschalten',
+    'Close': 'Schließen', 'Done': 'Fertig', 'Checking…': 'Wird geprüft…', "You don't have a key yet.": 'Du hast noch keinen Schlüssel.',
+    "Copy it now: you won't be able to see it again.": 'Kopiere ihn jetzt: Du kannst ihn danach nicht mehr sehen.',
+    "Let your own AI, like ChatGPT, look up your paints and shopping list whenever you ask it. The key can only read your list; it can't change anything. Keep it secret, like a password.":
+      'Lass deine eigene KI, z. B. ChatGPT, deine Farben und Einkaufsliste nachschauen, wann immer du fragst. Der Schlüssel kann deine Liste nur lesen, nichts ändern. Halte ihn geheim wie ein Passwort.',
     '📱 Test the Android app': '📱 Android-App testen',
     'Sign out on this device? Your paints stay saved in your account.': 'Auf diesem Gerät abmelden? Deine Farben bleiben in deinem Konto gespeichert.',
     'Cancel your subscription first: tap "Manage my subscription" in the Paint brands card, then delete your account.':
@@ -637,7 +644,7 @@ window.BIH_LANGS.de = {
 // the signed-in person's rows in the Supabase database instead of a Google Sheet.
 // The database's own rules (Row Level Security) are what keep each person's data private; this file only asks.
 (function () {
-  var SB_URL = 'https://ewgbdtkeaoguwayymtay.supabase.co', SB_KEY = 'sb_publishable_md1uOYqL25oZVSb-AknbOg_gfpV7TMH', VERSION = '209d20331b';
+  var SB_URL = 'https://ewgbdtkeaoguwayymtay.supabase.co', SB_KEY = 'sb_publishable_md1uOYqL25oZVSb-AknbOg_gfpV7TMH', VERSION = '299ef21e56';
   var sb = window.supabase.createClient(SB_URL, SB_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'pc-auth' }
   });
@@ -830,10 +837,12 @@ window.BIH_LANGS.de = {
       var el = document.getElementById('acct');
       if (!el) return;
       el.innerHTML = 'Signed in as ' + esc(session.user.email || '') + ' · <a href="#" id="signout" style="color:inherit">Sign out</a>' +
-        (ACCOUNT_EXTRAS ? '<div style="margin-top:6px"><a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a> · <a href="credits.html" style="color:inherit">Credits</a> · <a href="#" id="delacct" style="color:inherit">Delete my account</a></div>' +
+        (ACCOUNT_EXTRAS ? '<div style="margin-top:6px"><a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a> · <a href="credits.html" style="color:inherit">Credits</a> · <a href="#" id="exportpaints" style="color:inherit">Export my paints</a> · <a href="#" id="apikey" style="color:inherit">API key for your AI</a> · <a href="#" id="delacct" style="color:inherit">Delete my account</a></div>' +
           (window.bihLang ? '<div style="margin-top:8px">' + window.bihLang.picker() + '</div>' : '') +
           (window.pcStoreApp ? '' : '<div style="margin-top:10px"><a href="test.html" style="display:inline-block;padding:5px 12px;border:1px solid #8a8981;border-radius:999px;color:inherit;text-decoration:none;font-size:13px">📱 Test the Android app</a></div>') : '');
       if (ACCOUNT_EXTRAS) document.getElementById('delacct').onclick = function (e) { e.preventDefault(); deleteAccount(); };
+      if (ACCOUNT_EXTRAS) document.getElementById('exportpaints').onclick = function (e) { e.preventDefault(); exportPaints(); };
+      if (ACCOUNT_EXTRAS) document.getElementById('apikey').onclick = function (e) { e.preventDefault(); apiKeyBox(); };
       document.getElementById('signout').onclick = function (e) {
         e.preventDefault();
         var waiting = outbox().length;
@@ -841,6 +850,104 @@ window.BIH_LANGS.de = {
       };
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); else put();
+  }
+
+  // ---------- Export my paints ----------
+  // Saves the signed-in person's own paints (and shopping list) as a CSV spreadsheet file, e.g. to use in Excel,
+  // Google Sheets or ChatGPT. Uses the same lists the app shows (including changes made offline), so it works offline too.
+  function exportPaints() {
+    var all = cacheAll();
+    var paints = T.paints || all.paints || [], wish = T.wishlist || all.wishlist || [];
+    if (!paints.length && !wish.length) { alert('There are no paints to export yet.'); return; }
+    function cell(v) { v = v == null ? '' : String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    function hexOf(p) { try { var r = window.resolvePaint && window.resolvePaint((p.brand || '') + ' ' + (p.name || '')); return (r && r.hex) || ''; } catch (e) { return ''; } }
+    var rows = [['List', 'Brand', 'Range', 'Paint', 'Type', 'Quantity', 'Colour (hex)', 'Barcode', 'Notes', 'Added']];
+    paints.slice().sort(function (a, b) { return (a.brand || '').localeCompare(b.brand || '') || (a.range || '').localeCompare(b.range || '') || (a.name || '').localeCompare(b.name || ''); })
+      .forEach(function (p) { rows.push([Number(p.qty) > 0 ? 'Owned' : 'Used up', p.brand, p.range, p.name, p.type, p.qty, hexOf(p), p.barcode, p.notes, String(p.created_at || '').slice(0, 10)]); });
+    wish.forEach(function (w) { rows.push(['Shopping list', w.brand, w.range, w.name, '', '', hexOf(w), '', [w.reason, w.notes].filter(Boolean).join(' - '), String(w.created_at || '').slice(0, 10)]); });
+    var csv = '﻿' + rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n') + '\r\n'; // the BOM makes Excel read accents correctly
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'my-paints-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+
+  // ---------- API key for your AI ----------
+  // Each person can make one key that lets their own AI (a ChatGPT custom GPT, Claude, a script...) READ their paints
+  // and shopping list through the my-paints server function. Needs supabase/013_api_keys.sql and
+  // supabase/functions/my-paints. The key is shown once; the database keeps only a scrambled copy.
+  var API_URL = SB_URL + '/functions/v1/my-paints';
+  function apiKeyBox(newKey) {
+    var box = signInBox(), small = 'color:#c1beb4;font-size:14px;margin-top:8px';
+    var copyBtn = 'margin-top:8px;padding:8px 14px;border:1px solid #8a8981;border-radius:4px;background:#31312f;color:#f2efe6;font-size:14px';
+    box.innerHTML = frame(
+      '<div style="font-size:18px;font-weight:800;margin-top:14px">API key for your AI</div>' +
+      '<div style="' + small + '">Let your own AI, like ChatGPT, look up your paints and shopping list whenever you ask it. The key can only read your list; it can\'t change anything. Keep it secret, like a password.</div>' +
+      (newKey
+        ? '<div style="margin-top:14px;font-weight:700">Your new key</div>' +
+          '<input id="akval" readonly value="' + esc(newKey) + '" style="' + field + ';font-size:13px;font-family:monospace">' +
+          '<button id="akcopy" style="' + copyBtn + '">Copy key</button>' +
+          '<div style="' + small + ';color:#f4d58d">Copy it now: you won\'t be able to see it again.</div>'
+        : '<div id="akstate" style="margin-top:14px">Checking…</div>') +
+      '<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">How to add it to ChatGPT</summary>' +
+        '<ol style="' + small + ';padding-left:20px;line-height:1.5">' +
+          '<li>In ChatGPT open <b>GPTs</b>, then <b>Create</b>, then the <b>Configure</b> tab.</li>' +
+          '<li>At the bottom tap <b>Create new action</b>, then <b>Import from URL</b> and paste the setup address below.</li>' +
+          '<li>Under <b>Authentication</b> choose <b>API Key</b>, Auth Type <b>Bearer</b>, and paste your key.</li>' +
+          '<li>Save, then ask it things like "What red paints do I own?"</li>' +
+        '</ol>' +
+        '<div style="' + small + '">Setup address</div>' +
+        '<input id="akspec" readonly value="' + esc(API_URL + '/openapi.json') + '" style="' + field + ';font-size:13px;font-family:monospace">' +
+        '<button id="akcopyspec" style="' + copyBtn + '">Copy setup address</button>' +
+        '<div style="' + small + '">Other AI tools: send a GET request to <span style="font-family:monospace;word-break:break-all">' + esc(API_URL) + '</span> with the header <span style="font-family:monospace">Authorization: Bearer</span> and your key. Add <span style="font-family:monospace">?format=csv</span> for a spreadsheet, or <span style="font-family:monospace">?search=red</span> to narrow it down.</div>' +
+      '</details>' +
+      '<button id="akmake" style="' + mainBtn + '">' + (newKey ? 'Done' : 'Make a key') + '</button>' +
+      '<button id="akclose" style="' + linkBtn + '">Close</button>');
+    var err = document.getElementById('sierr'), make = document.getElementById('akmake');
+    function copy(id) {
+      var el = document.getElementById(id);
+      el.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(el.value) : Promise.reject()).then(function () { toast('Copied', 1500); }, function () { try { document.execCommand('copy'); toast('Copied', 1500); } catch (e) {} });
+    }
+    document.getElementById('akclose').onclick = function () { box.remove(); };
+    document.getElementById('akcopyspec').onclick = function () { copy('akspec'); };
+    if (newKey) {
+      document.getElementById('akcopy').onclick = function () { copy('akval'); };
+      make.onclick = function () { box.remove(); };
+      return;
+    }
+    var hasKey = false;
+    sb.from('api_keys').select('hint,created_at,last_used_at,revoked_at').then(function (r) {
+      var st = document.getElementById('akstate');
+      if (!st) return;
+      if (r.error) { st.textContent = ''; err.textContent = friendly(r.error); return; }
+      var k = (r.data || []).filter(function (x) { return !x.revoked_at; })[0];
+      hasKey = !!k;
+      function day(t) { return t ? new Date(t).toLocaleDateString() : ''; }
+      st.innerHTML = k
+        ? 'You have a key ending in <b style="font-family:monospace">…' + esc(k.hint) + '</b>, made ' + esc(day(k.created_at)) +
+          (k.last_used_at ? ', last used ' + esc(day(k.last_used_at)) : ', not used yet') + '.' +
+          '<div><button id="akoff" style="' + linkBtn + ';color:#ff8a8a">Turn off my key</button></div>'
+        : 'You don\'t have a key yet.';
+      make.textContent = k ? 'Make a new key' : 'Make a key';
+      var off = document.getElementById('akoff');
+      if (off) off.onclick = function () {
+        if (!confirm('Turn off your key? Any AI using it will stop seeing your paints.')) return;
+        sb.rpc('revoke_api_key').then(function (x) { if (x.error) { err.textContent = friendly(x.error); return; } toast('Your key is turned off.', 2500); apiKeyBox(); });
+      };
+    });
+    make.onclick = function () {
+      if (!navigator.onLine || offlineUser) { err.textContent = 'You need a connection to make a key.'; return; }
+      if (hasKey && !confirm('Make a new key? Your old key will stop working.')) return;
+      make.disabled = true;
+      sb.rpc('create_api_key').then(function (r) {
+        make.disabled = false;
+        if (r.error || !r.data) { err.textContent = r.error ? friendly(r.error) : 'Couldn\'t make a key. Try again.'; return; }
+        apiKeyBox(r.data);
+      });
+    };
   }
 
   // ---------- Delete my account ----------
